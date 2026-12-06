@@ -1,0 +1,27 @@
+
+[diag] ===== diag started =====
+[debug] logging to D:\subar\Desktop\electrons\nimbus-debug.log
+[diag] DNS-over-HTTPS enabled
+[diag] webcontents created type=window
+[diag] window created id=1
+[startup] Starting Nimbus…
+[diag] did-finish-load type=window
+[startup] Loading media components…
+[startup] Unlocking saved data…
+[startup] Loading settings…
+[startup] Starting the ad blocker…
+[startup] Preparing downloads…
+[startup] Connecting…
+[startup] Opening Nimbus…
+[diag] webcontents created type=window
+[diag] window created id=2
+[diag] did-finish-load type=window
+(electron) 'session.setPreloads' is deprecated and will be removed. Please use 'session.registerPreloadScript' instead.
+[diag] window close id=1
+[diag] webcontents destroyed type=window
+[diag] window closed id=1
+[diag] webcontents created type=webview
+[diag] webcontents created type=webview
+[diag] webcontents created type=webview
+[diag] webcontents created type=webview
+[10108:1206/155049.750:ERROR:third_party\crashpad\crashpad\client\crashpad_client_win.cc:867] not connected

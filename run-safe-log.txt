@@ -1,0 +1,38 @@
+
+[debug] logging to D:\subar\Desktop\electrons\nimbus-debug.log
+[startup] Starting Nimbus…
+[14384:1206/144453.741:INFO:CONSOLE:2] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: node:electron/js2c/sandbox_bundle (2)
+[startup] Loading media components…
+[startup] Unlocking saved data…
+[startup] Loading settings…
+[startup] Starting the ad blocker…
+[startup] Preparing downloads…
+[startup] Connecting…
+[startup] Opening Nimbus…
+(electron) 'session.setPreloads' is deprecated and will be removed. Please use 'session.registerPreloadScript' instead.
+[14384:1206/144456.454:INFO:CONSOLE:2] "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: node:electron/js2c/sandbox_bundle (2)
+[14384:1206/144456.454:INFO:CONSOLE:2] "%cElectron Security Warning (allowpopups) font-weight: bold; A <webview> has "allowpopups" set to true. This exposes
+    users of this app to some security risk, since popups are just
+    BrowserWindows. If you do not need this feature, you should disable it.
+
+    
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.", source: node:electron/js2c/sandbox_bundle (2)
+[14384:1206/144456.501:ERROR:third_party\crashpad\crashpad\client\crashpad_client_win.cc:867] not connected
+Exit code: -36861 

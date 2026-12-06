@@ -1,0 +1,274 @@
+2026-12-06T05:54:45.175Z ===== diag started =====
+2026-12-06T05:54:46.249Z DNS-over-HTTPS enabled
+2026-12-06T05:54:46.291Z webcontents created type=window
+2026-12-06T05:54:46.294Z window created id=1
+2026-12-06T05:54:47.038Z did-finish-load type=window
+2026-12-06T05:54:49.290Z webcontents created type=window
+2026-12-06T05:54:49.291Z window created id=2
+2026-12-06T05:54:49.542Z did-finish-load type=window
+2026-12-06T05:54:49.739Z window close id=1
+2026-12-06T05:54:49.745Z attach webview params: {"instanceId":1,"partition":"persist:browser","src":"https://workspace.google.com/intl/en-US/gmail/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkf prefs.plugins=true
+2026-12-06T05:54:49.769Z webcontents created type=webview
+2026-12-06T05:54:49.790Z attach webview params: {"instanceId":2,"partition":"persist:browser","src":"https://workspace.google.com/intl/en-US/gmail/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkf prefs.plugins=true
+2026-12-06T05:54:49.800Z webcontents created type=webview
+2026-12-06T05:54:49.858Z attach webview params: {"instanceId":3,"partition":"persist:browser","src":"https://www.google.com/?zx=1796507562040","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeature prefs.plugins=true
+2026-12-06T05:54:49.860Z webcontents created type=webview
+2026-12-06T05:54:49.878Z attach webview params: {"instanceId":4,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/presentation/create&followup=https://docs.google.com/presentation/create&ltmpl=slides&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLog prefs.plugins=true
+2026-12-06T05:54:50.006Z webcontents created type=webview
+2026-12-06T05:54:50.019Z attach webview params: {"instanceId":5,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?continue=https://accounts.google.com/&flowEntry=ServiceLogin&flowName=GlifWebSignIn&followup=https://accounts.google.com/&dsh=S1342583632:1796507906252559","httpreferrer":"","useragent":"","nodeinte prefs.plugins=true
+2026-12-06T05:54:50.022Z webcontents created type=webview
+2026-12-06T05:54:50.040Z attach webview params: {"instanceId":6,"partition":"persist:browser","src":"https://workspace.google.com/intl/en-US/gmail/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkf prefs.plugins=true
+2026-12-06T05:54:50.049Z webcontents created type=webview
+2026-12-06T05:54:50.056Z attach webview params: {"instanceId":7,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?opparams=%253Faudience%253D799222349882-ne3i0s9jdm5s0p7ll2d7tlsi1vc1halt.apps.googleusercontent.com&dsh=S-1844620980%3A1796507943575128&client_id=799222349882-ne3i0s9jdm5s0p7ll2d7tlsi1vc1halt.apps.g prefs.plugins=true
+2026-12-06T05:54:50.058Z webcontents created type=webview
+2026-12-06T05:54:50.073Z attach webview params: {"instanceId":8,"partition":"persist:browser","src":"https://claude.ai/login","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeatures":"","webprefere prefs.plugins=true
+2026-12-06T05:54:50.075Z webcontents created type=webview
+2026-12-06T05:54:50.088Z attach webview params: {"instanceId":9,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-182420764:1796508078466408","httpreferrer":"","us prefs.plugins=true
+2026-12-06T05:54:50.091Z webcontents created type=webview
+2026-12-06T05:54:50.115Z attach webview params: {"instanceId":10,"partition":"persist:browser","src":"https://accounts.google.com/lifecycle/steps/signup/name?continue=https://docs.google.com/presentation/create&dsh=S621202135:1796508348611515&flowEntry=SignUp&flowName=GlifWebSignIn&followup=https://docs.google.com/presentation/create&ltmpl=slides prefs.plugins=true
+2026-12-06T05:54:50.125Z webcontents created type=webview
+2026-12-06T05:54:50.138Z attach webview params: {"instanceId":11,"partition":"persist:browser","src":"https://claude.ai/login","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeatures":"","webprefer prefs.plugins=true
+2026-12-06T05:54:50.140Z webcontents created type=webview
+2026-12-06T05:54:50.160Z webcontents destroyed type=window
+2026-12-06T05:54:50.165Z window closed id=1
+2026-12-06T05:54:53.922Z did-finish-load type=webview
+2026-12-06T05:54:56.062Z did-finish-load type=webview
+2026-12-06T05:54:57.395Z did-finish-load type=webview
+2026-12-06T05:55:01.249Z did-finish-load type=webview
+2026-12-06T05:55:04.407Z did-finish-load type=webview
+2026-12-06T05:55:04.741Z did-finish-load type=webview
+2026-12-06T05:55:05.884Z webcontents created type=window
+2026-12-06T05:55:05.893Z window created id=3
+2026-12-06T05:55:07.572Z did-finish-load type=window
+2026-12-06T05:55:56.344Z attach webview params: {"instanceId":23,"partition":"persist:browser","src":"https://chatgpt.com/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeatures":"","webpreferenc prefs.plugins=true
+2026-12-06T05:55:56.348Z webcontents created type=webview
+2026-12-06T05:55:56.969Z did-finish-load type=webview
+2026-12-06T05:56:01.154Z did-finish-load type=webview
+2026-12-06T05:56:04.738Z did-finish-load type=webview
+2026-12-06T05:58:03.684Z attach webview params: {"instanceId":25,"partition":"persist:browser","src":"https://outlook.com/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeatures":"","webpreferenc prefs.plugins=true
+2026-12-06T05:58:03.686Z webcontents created type=webview
+2026-12-06T05:58:05.477Z did-finish-load type=webview
+2026-12-06T05:58:29.824Z did-finish-load type=webview
+2026-12-06T05:59:14.568Z ===== diag started =====
+2026-12-06T05:59:14.906Z DNS-over-HTTPS enabled
+2026-12-06T05:59:14.907Z before-quit
+2026-12-06T05:59:14.909Z will-quit
+2026-12-06T05:59:14.910Z process exit, code 0
+2026-12-06T05:59:26.650Z window close id=2
+2026-12-06T05:59:26.655Z webcontents destroyed type=webview
+2026-12-06T05:59:26.657Z webcontents destroyed type=webview
+2026-12-06T05:59:26.662Z webcontents destroyed type=webview
+2026-12-06T05:59:26.666Z webcontents destroyed type=webview
+2026-12-06T05:59:26.668Z webcontents destroyed type=webview
+2026-12-06T05:59:26.675Z webcontents destroyed type=webview
+2026-12-06T05:59:26.677Z webcontents destroyed type=webview
+2026-12-06T05:59:26.680Z webcontents destroyed type=webview
+2026-12-06T05:59:26.683Z webcontents destroyed type=webview
+2026-12-06T05:59:26.685Z webcontents destroyed type=webview
+2026-12-06T05:59:26.687Z webcontents destroyed type=webview
+2026-12-06T05:59:26.691Z webcontents destroyed type=webview
+2026-12-06T05:59:26.695Z webcontents destroyed type=webview
+2026-12-06T05:59:26.697Z webcontents destroyed type=window
+2026-12-06T05:59:26.706Z window closed id=2
+2026-12-06T05:59:26.729Z webcontents destroyed type=window
+2026-12-06T05:59:26.742Z window closed id=3
+2026-12-06T05:59:26.744Z window-all-closed
+2026-12-06T05:59:26.746Z before-quit
+2026-12-06T05:59:26.753Z will-quit
+2026-12-06T05:59:26.754Z process exit, code 0
+2026-12-06T05:59:26.804Z webcontents destroyed type=webview
+2026-12-06T05:59:26.806Z webcontents destroyed type=webview
+2026-12-06T05:59:26.808Z webcontents destroyed type=webview
+2026-12-06T05:59:26.809Z webcontents destroyed type=webview
+2026-12-06T05:59:26.810Z webcontents destroyed type=webview
+2026-12-06T05:59:26.810Z webcontents destroyed type=webview
+2026-12-06T05:59:26.811Z webcontents destroyed type=webview
+2026-12-06T05:59:26.811Z webcontents destroyed type=webview
+2026-12-06T05:59:26.813Z webcontents destroyed type=webview
+2026-12-06T05:59:26.813Z webcontents destroyed type=webview
+2026-12-06T05:59:26.814Z webcontents destroyed type=webview
+2026-12-06T05:59:26.815Z webcontents destroyed type=webview
+2026-12-06T05:59:26.816Z webcontents destroyed type=webview
+2026-12-06T06:00:02.764Z ===== diag started =====
+2026-12-06T06:00:03.759Z DNS-over-HTTPS enabled
+2026-12-06T06:00:03.792Z webcontents created type=window
+2026-12-06T06:00:03.793Z window created id=1
+2026-12-06T06:00:04.300Z did-finish-load type=window
+2026-12-06T06:00:06.546Z webcontents created type=window
+2026-12-06T06:00:06.547Z window created id=2
+2026-12-06T06:00:06.728Z did-finish-load type=window
+2026-12-06T06:00:06.864Z attach webview params: {"instanceId":1,"partition":"persist:browser","src":"https://workspace.google.com/intl/en-US/gmail/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkf prefs.plugins=true
+2026-12-06T06:00:06.868Z webcontents created type=webview
+2026-12-06T06:00:06.898Z attach webview params: {"instanceId":2,"partition":"persist:browser","src":"https://workspace.google.com/intl/en-US/gmail/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkf prefs.plugins=true
+2026-12-06T06:00:06.928Z webcontents created type=webview
+2026-12-06T06:00:06.962Z attach webview params: {"instanceId":3,"partition":"persist:browser","src":"https://www.google.com/?zx=1796507562040","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeature prefs.plugins=true
+2026-12-06T06:00:06.967Z webcontents created type=webview
+2026-12-06T06:00:06.977Z attach webview params: {"instanceId":4,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/presentation/create&followup=https://docs.google.com/presentation/create&ltmpl=slides&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLog prefs.plugins=true
+2026-12-06T06:00:06.994Z webcontents created type=webview
+2026-12-06T06:00:07.083Z attach webview params: {"instanceId":5,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?continue=https://accounts.google.com/&flowEntry=ServiceLogin&flowName=GlifWebSignIn&followup=https://accounts.google.com/&dsh=S1342583632:1796507906252559","httpreferrer":"","useragent":"","nodeinte prefs.plugins=true
+2026-12-06T06:00:07.086Z webcontents created type=webview
+2026-12-06T06:00:07.232Z window close id=1
+2026-12-06T06:00:07.237Z attach webview params: {"instanceId":6,"partition":"persist:browser","src":"https://workspace.google.com/intl/en-US/gmail/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkf prefs.plugins=true
+2026-12-06T06:00:07.239Z webcontents created type=webview
+2026-12-06T06:00:07.255Z attach webview params: {"instanceId":7,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?opparams=%253Faudience%253D799222349882-ne3i0s9jdm5s0p7ll2d7tlsi1vc1halt.apps.googleusercontent.com&dsh=S-1844620980%3A1796507943575128&client_id=799222349882-ne3i0s9jdm5s0p7ll2d7tlsi1vc1halt.apps.g prefs.plugins=true
+2026-12-06T06:00:07.259Z webcontents created type=webview
+2026-12-06T06:00:07.271Z attach webview params: {"instanceId":8,"partition":"persist:browser","src":"https://claude.ai/login","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeatures":"","webprefere prefs.plugins=true
+2026-12-06T06:00:07.276Z webcontents created type=webview
+2026-12-06T06:00:07.291Z attach webview params: {"instanceId":9,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-182420764:1796508078466408","httpreferrer":"","us prefs.plugins=true
+2026-12-06T06:00:07.300Z webcontents created type=webview
+2026-12-06T06:00:07.319Z attach webview params: {"instanceId":10,"partition":"persist:browser","src":"https://accounts.google.com/lifecycle/steps/signup/name?continue=https://docs.google.com/presentation/create&dsh=S621202135:1796508348611515&flowEntry=SignUp&flowName=GlifWebSignIn&followup=https://docs.google.com/presentation/create&ltmpl=slides prefs.plugins=true
+2026-12-06T06:00:07.324Z webcontents created type=webview
+2026-12-06T06:00:07.336Z attach webview params: {"instanceId":11,"partition":"persist:browser","src":"https://claude.ai/login","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeatures":"","webprefer prefs.plugins=true
+2026-12-06T06:00:07.338Z webcontents created type=webview
+2026-12-06T06:00:07.353Z attach webview params: {"instanceId":12,"partition":"persist:browser","src":"https://chatgpt.com/auth/login_with?callback_path=%2F&connection=google-oauth2&screen_hint=login_or_signup&ext-web-mobile-direct-social-login=true&auth_session_logging_id=ed17b641-acc1-42b6-b53f-96a005aa6708&ext-oai-did=51db679e-00cd-485c-aedb-38 prefs.plugins=true
+2026-12-06T06:00:07.356Z webcontents created type=webview
+2026-12-06T06:00:07.370Z attach webview params: {"instanceId":13,"partition":"persist:browser","src":"https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook?deeplink=%2Fmail%2F&sdf=0&sessionId=1f4662d4-f5ee-4270-bd89-538c1bd9e88b","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegratio prefs.plugins=true
+2026-12-06T06:00:07.388Z webcontents created type=webview
+2026-12-06T06:00:07.407Z webcontents destroyed type=window
+2026-12-06T06:00:07.412Z window closed id=1
+2026-12-06T06:00:12.318Z did-finish-load type=webview
+2026-12-06T06:00:12.793Z did-finish-load type=webview
+2026-12-06T06:00:14.403Z did-finish-load type=webview
+2026-12-06T06:00:17.023Z attach webview params: {"instanceId":27,"partition":"persist:browser","src":"https://chatgpt.com/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeatures":"","webpreferenc prefs.plugins=true
+2026-12-06T06:00:17.028Z webcontents created type=webview
+2026-12-06T06:00:17.610Z did-finish-load type=webview
+2026-12-06T06:00:23.532Z did-finish-load type=webview
+2026-12-06T06:00:25.847Z webcontents created type=window
+2026-12-06T06:00:25.851Z window created id=3
+2026-12-06T06:00:27.952Z did-finish-load type=window
+2026-12-06T06:00:29.879Z did-finish-load type=webview
+2026-12-06T06:00:30.996Z did-finish-load type=webview
+2026-12-06T06:00:31.612Z did-finish-load type=webview
+2026-12-06T06:00:34.830Z did-finish-load type=webview
+2026-12-06T06:00:37.534Z did-finish-load type=webview
+2026-12-06T06:00:37.659Z webcontents created type=window
+2026-12-06T06:00:37.660Z window created id=4
+2026-12-06T06:00:38.961Z did-finish-load type=window
+2026-12-06T06:01:55.890Z window closed id=3
+2026-12-06T06:01:55.898Z window closed id=4
+2026-12-06T06:01:55.943Z window closed id=2
+2026-12-06T06:01:55.946Z process exit, code 0
+2026-12-06T06:01:55.964Z webcontents destroyed type=window
+2026-12-06T06:01:55.981Z webcontents destroyed type=window
+2026-12-06T06:01:55.988Z webcontents destroyed type=webview
+2026-12-06T06:01:55.992Z webcontents destroyed type=webview
+2026-12-06T06:01:56.001Z webcontents destroyed type=webview
+2026-12-06T06:01:56.015Z webcontents destroyed type=webview
+2026-12-06T06:01:56.021Z webcontents destroyed type=webview
+2026-12-06T06:01:56.026Z webcontents destroyed type=webview
+2026-12-06T06:01:56.042Z webcontents destroyed type=webview
+2026-12-06T06:01:56.047Z webcontents destroyed type=webview
+2026-12-06T06:01:56.051Z webcontents destroyed type=webview
+2026-12-06T06:01:56.053Z webcontents destroyed type=webview
+2026-12-06T06:01:56.055Z webcontents destroyed type=webview
+2026-12-06T06:01:56.057Z webcontents destroyed type=webview
+2026-12-06T06:01:56.066Z webcontents destroyed type=webview
+2026-12-06T06:01:56.071Z webcontents destroyed type=webview
+2026-12-06T06:01:56.074Z webcontents destroyed type=window
+2026-12-06T06:01:56.101Z webcontents destroyed type=webview
+2026-12-06T06:01:56.102Z webcontents destroyed type=webview
+2026-12-06T06:01:56.102Z webcontents destroyed type=webview
+2026-12-06T06:01:56.103Z webcontents destroyed type=webview
+2026-12-06T06:01:56.104Z webcontents destroyed type=webview
+2026-12-06T06:01:56.104Z webcontents destroyed type=webview
+2026-12-06T06:01:56.105Z webcontents destroyed type=webview
+2026-12-06T06:01:56.106Z webcontents destroyed type=webview
+2026-12-06T06:01:56.106Z webcontents destroyed type=webview
+2026-12-06T06:01:56.107Z webcontents destroyed type=webview
+2026-12-06T06:01:56.108Z webcontents destroyed type=webview
+2026-12-06T06:01:56.117Z webcontents destroyed type=webview
+2026-12-06T06:01:56.118Z webcontents destroyed type=webview
+2026-12-06T06:01:56.119Z webcontents destroyed type=webview
+2026-12-06T06:01:56.751Z ===== diag started =====
+2026-12-06T06:01:56.930Z DNS-over-HTTPS enabled
+2026-12-06T06:01:57.033Z webcontents created type=window
+2026-12-06T06:01:57.034Z window created id=1
+2026-12-06T06:01:57.643Z did-finish-load type=window
+2026-12-06T06:01:59.924Z webcontents created type=window
+2026-12-06T06:01:59.924Z window created id=2
+2026-12-06T06:02:00.138Z did-finish-load type=window
+2026-12-06T06:02:00.351Z window close id=1
+2026-12-06T06:02:00.354Z attach webview params: {"instanceId":1,"partition":"persist:browser","src":"https://workspace.google.com/intl/en-US/gmail/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkf prefs.plugins=true
+2026-12-06T06:02:00.358Z webcontents created type=webview
+2026-12-06T06:02:00.366Z attach webview params: {"instanceId":2,"partition":"persist:browser","src":"https://workspace.google.com/intl/en-US/gmail/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkf prefs.plugins=true
+2026-12-06T06:02:00.368Z webcontents created type=webview
+2026-12-06T06:02:00.373Z attach webview params: {"instanceId":3,"partition":"persist:browser","src":"https://www.google.com/?zx=1796507562040","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeature prefs.plugins=true
+2026-12-06T06:02:00.388Z webcontents created type=webview
+2026-12-06T06:02:00.409Z webcontents destroyed type=window
+2026-12-06T06:02:00.413Z window closed id=1
+2026-12-06T06:02:00.417Z attach webview params: {"instanceId":4,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/presentation/create&followup=https://docs.google.com/presentation/create&ltmpl=slides&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLog prefs.plugins=true
+2026-12-06T06:02:00.419Z webcontents created type=webview
+2026-12-06T06:02:00.502Z attach webview params: {"instanceId":5,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?continue=https://accounts.google.com/&flowEntry=ServiceLogin&flowName=GlifWebSignIn&followup=https://accounts.google.com/&dsh=S1342583632:1796507906252559","httpreferrer":"","useragent":"","nodeinte prefs.plugins=true
+2026-12-06T06:02:00.504Z webcontents created type=webview
+2026-12-06T06:02:00.517Z attach webview params: {"instanceId":6,"partition":"persist:browser","src":"https://workspace.google.com/intl/en-US/gmail/","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkf prefs.plugins=true
+2026-12-06T06:02:00.519Z webcontents created type=webview
+2026-12-06T06:02:00.556Z attach webview params: {"instanceId":7,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?opparams=%253Faudience%253D799222349882-ne3i0s9jdm5s0p7ll2d7tlsi1vc1halt.apps.googleusercontent.com&dsh=S-1844620980%3A1796507943575128&client_id=799222349882-ne3i0s9jdm5s0p7ll2d7tlsi1vc1halt.apps.g prefs.plugins=true
+2026-12-06T06:02:00.558Z webcontents created type=webview
+2026-12-06T06:02:00.570Z attach webview params: {"instanceId":8,"partition":"persist:browser","src":"https://claude.ai/login","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeatures":"","webprefere prefs.plugins=true
+2026-12-06T06:02:00.572Z webcontents created type=webview
+2026-12-06T06:02:00.579Z attach webview params: {"instanceId":9,"partition":"persist:browser","src":"https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-182420764:1796508078466408","httpreferrer":"","us prefs.plugins=true
+2026-12-06T06:02:00.582Z webcontents created type=webview
+2026-12-06T06:02:00.650Z attach webview params: {"instanceId":10,"partition":"persist:browser","src":"https://accounts.google.com/lifecycle/steps/signup/name?continue=https://docs.google.com/presentation/create&dsh=S621202135:1796508348611515&flowEntry=SignUp&flowName=GlifWebSignIn&followup=https://docs.google.com/presentation/create&ltmpl=slides prefs.plugins=true
+2026-12-06T06:02:00.652Z webcontents created type=webview
+2026-12-06T06:02:00.673Z attach webview params: {"instanceId":11,"partition":"persist:browser","src":"https://claude.ai/login","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugins":true,"disablewebsecurity":false,"allowpopups":true,"preload":"","blinkfeatures":"","disableblinkfeatures":"","webprefer prefs.plugins=true
+2026-12-06T06:02:00.675Z webcontents created type=webview
+2026-12-06T06:02:00.796Z attach webview params: {"instanceId":12,"partition":"persist:browser","src":"https://chatgpt.com/auth/login_with?callback_path=%2F&connection=google-oauth2&screen_hint=login_or_signup&ext-web-mobile-direct-social-login=true&auth_session_logging_id=ed17b641-acc1-42b6-b53f-96a005aa6708&ext-oai-did=51db679e-00cd-485c-aedb-38 prefs.plugins=true
+2026-12-06T06:02:00.798Z webcontents created type=webview
+2026-12-06T06:02:00.804Z attach webview params: {"instanceId":13,"partition":"persist:browser","src":"https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook?deeplink=%2Fmail%2F&sdf=0&sessionId=1f4662d4-f5ee-4270-bd89-538c1bd9e88b","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegratio prefs.plugins=true
+2026-12-06T06:02:00.806Z webcontents created type=webview
+2026-12-06T06:02:00.817Z attach webview params: {"instanceId":14,"partition":"persist:browser","src":"https://chatgpt.com/auth/login_with?callback_path=%2F&connection=google-oauth2&screen_hint=login_or_signup&ext-web-mobile-direct-social-login=true","httpreferrer":"","useragent":"","nodeintegration":false,"nodeintegrationinsubframes":false,"plugi prefs.plugins=true
+2026-12-06T06:02:00.819Z webcontents created type=webview
+2026-12-06T06:02:04.689Z did-finish-load type=webview
+2026-12-06T06:02:05.934Z did-finish-load type=webview
+2026-12-06T06:02:11.712Z did-finish-load type=webview
+2026-12-06T06:02:15.834Z did-finish-load type=webview
+2026-12-06T06:02:18.153Z did-finish-load type=webview
+2026-12-06T06:02:18.923Z did-finish-load type=webview
+2026-12-06T06:02:19.803Z did-finish-load type=webview
+2026-12-06T06:02:23.302Z did-finish-load type=webview
+2026-12-06T06:02:23.764Z did-finish-load type=webview
+2026-12-06T06:02:27.032Z webcontents created type=window
+2026-12-06T06:02:27.032Z window created id=3
+2026-12-06T06:02:27.814Z webcontents created type=window
+2026-12-06T06:02:27.815Z window created id=4
+2026-12-06T06:02:29.512Z did-finish-load type=window
+2026-12-06T06:02:29.577Z did-finish-load type=window
+2026-12-06T06:04:15.223Z window close id=2
+2026-12-06T06:04:15.224Z webcontents destroyed type=webview
+2026-12-06T06:04:15.226Z webcontents destroyed type=webview
+2026-12-06T06:04:15.228Z webcontents destroyed type=webview
+2026-12-06T06:04:15.233Z webcontents destroyed type=webview
+2026-12-06T06:04:15.235Z webcontents destroyed type=webview
+2026-12-06T06:04:15.236Z webcontents destroyed type=webview
+2026-12-06T06:04:15.240Z webcontents destroyed type=webview
+2026-12-06T06:04:15.242Z webcontents destroyed type=webview
+2026-12-06T06:04:15.244Z webcontents destroyed type=webview
+2026-12-06T06:04:15.245Z webcontents destroyed type=webview
+2026-12-06T06:04:15.247Z webcontents destroyed type=webview
+2026-12-06T06:04:15.248Z webcontents destroyed type=webview
+2026-12-06T06:04:15.250Z webcontents destroyed type=webview
+2026-12-06T06:04:15.253Z webcontents destroyed type=webview
+2026-12-06T06:04:15.254Z webcontents destroyed type=window
+2026-12-06T06:04:15.258Z window closed id=4
+2026-12-06T06:04:15.261Z window closed id=3
+2026-12-06T06:04:15.272Z window closed id=2
+2026-12-06T06:04:15.273Z window-all-closed
+2026-12-06T06:04:15.276Z before-quit
+2026-12-06T06:04:15.277Z will-quit
+2026-12-06T06:04:15.278Z process exit, code 0
+2026-12-06T06:04:15.303Z webcontents destroyed type=window
+2026-12-06T06:04:15.307Z webcontents destroyed type=window
+2026-12-06T06:04:15.324Z webcontents destroyed type=webview
+2026-12-06T06:04:15.324Z webcontents destroyed type=webview
+2026-12-06T06:04:15.325Z webcontents destroyed type=webview
+2026-12-06T06:04:15.326Z webcontents destroyed type=webview
+2026-12-06T06:04:15.326Z webcontents destroyed type=webview
+2026-12-06T06:04:15.326Z webcontents destroyed type=webview
+2026-12-06T06:04:15.327Z webcontents destroyed type=webview
+2026-12-06T06:04:15.327Z webcontents destroyed type=webview
+2026-12-06T06:04:15.327Z webcontents destroyed type=webview
+2026-12-06T06:04:15.327Z webcontents destroyed type=webview
+2026-12-06T06:04:15.328Z webcontents destroyed type=webview
+2026-12-06T06:04:15.328Z webcontents destroyed type=webview
+2026-12-06T06:04:15.328Z webcontents destroyed type=webview
+2026-12-06T06:04:15.328Z webcontents destroyed type=webview

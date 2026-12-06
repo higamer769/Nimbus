@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Nimbus</title>
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--mut:#6e6e73;--bar:#e5e5ea;--acc:#4a8cf7}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1e;--fg:#f2f2f7;--mut:#98989d;--bar:#3a3a3c}}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Segoe UI,system-ui,sans-serif;-webkit-app-region:drag;user-select:none}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+h1{margin:0;font-size:30px;font-weight:600;letter-spacing:.5px}
+#s{font-size:13px;color:var(--mut);height:18px}
+.track{width:240px;height:4px;background:var(--bar);border-radius:2px;overflow:hidden}
+#b{height:100%;width:0;background:var(--acc);transition:width .3s}
+</style></head>
+<body><h1>Nimbus</h1><div class="track"><div id="b"></div></div><div id="s">Starting…</div>
+<script>
+function setStatus(t,p){document.getElementById('s').textContent=t;document.getElementById('b').style.width=(p||0)+'%'}
+</script></body></html>
