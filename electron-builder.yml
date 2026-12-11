@@ -1,0 +1,22 @@
+appId: com.nimbus.browser
+productName: Nimbus
+directories:
+  output: dist
+files:
+  - main.js
+  - app.html
+  - preload.js
+  - webview-preload.js
+  - splash.html
+  - diag.js
+  - package.json
+  - icon.ico
+  - node_modules/**/*
+win:
+  icon: icon.ico
+  signAndEditExecutable: false
+  target:
+    - target: portable
+      arch: x64
+portable:
+  artifactName: Nimbus.exe

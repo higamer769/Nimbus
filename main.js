@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell, ipcMain, session, safeStorage, protocol, net, Menu, clipboard, dialog, nativeTheme, screen, webContents, powerMonitor } = require("electron");
+const { app, BrowserWindow, shell, ipcMain, session, safeStorage, protocol, net, Menu, clipboard, dialog, nativeTheme, screen, webContents, powerMonitor, desktopCapturer } = require("electron");
 require(require("path").join(__dirname, "diag.js"));
 
 // Security: web pages (webviews) may only use the two ad-blocker channels. Every other IPC channel is for the app's own UI,
@@ -403,6 +403,7 @@ function installFilters(ses) {
     cb({});
   });
   ses.setPermissionRequestHandler((wc, perm, cb, details) => {
+    if (perm === "display-capture" && win && !win.isDestroyed() && wc === win.webContents) return cb(true); // Nimbus's own screen recorder
     if (SAFE_PERMS.includes(perm) || cfg.permissions === "allow") return cb(true);
     if (cfg.permissions === "block") return cb(false);
     let host = "This site";
@@ -420,6 +421,181 @@ function installFilters(ses) {
       });
   });
   try { ses.setSpellCheckerEnabled(cfg.spellcheck); } catch (e) {}
+}
+// Find TVs on the local network: Chromecast / Google TV (mDNS) and DLNA TVs (SSDP). Plain UDP, no extra packages.
+ipcMain.handle("cast-scan", (e) => {
+  if (!fromHost(e)) return [];
+  return new Promise((resolve) => {
+    const found = new Map(), socks = [];
+    const add = (id, o) => { if (!found.has(id)) found.set(id, o); };
+    const done = () => { socks.forEach((s) => { try { s.close(); } catch (x) {} }); resolve([...found.values()]); };
+    // Chromecast via mDNS
+    try {
+      const m = dgram.createSocket({ type: "udp4", reuseAddr: true }); socks.push(m);
+      m.on("error", () => {});
+      m.on("message", (buf, ri) => {
+        try {
+          const txt = buf.toString("latin1");
+          if (txt.indexOf("_googlecast") < 0) return;
+          const i = txt.indexOf("fn="); let name = "";
+          if (i > 0) { const len = buf[i - 1]; name = buf.slice(i + 3, i - 1 + len + 1).toString("utf8"); }
+          let model = ""; const k = txt.indexOf("md="); if (k > 0) { const len = buf[k - 1]; model = buf.slice(k + 3, k - 1 + len + 1).toString("utf8"); }
+          if (name) add("cc:" + ri.address, { id: "cc:" + ri.address, kind: "chromecast", name, model, address: ri.address });
+        } catch (x) {}
+      });
+      m.bind(0, () => {
+        const q = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0];
+        "_googlecast._tcp.local".split(".").forEach((l) => { q.push(l.length); for (const c of Buffer.from(l)) q.push(c); });
+        q.push(0, 0, 12, 0, 1);
+        try { m.setMulticastTTL(255); m.send(Buffer.from(q), 5353, "224.0.0.251"); } catch (x) {}
+      });
+    } catch (x) {}
+    // DLNA TVs via SSDP
+    try {
+      const sd = dgram.createSocket({ type: "udp4", reuseAddr: true }); socks.push(sd);
+      sd.on("error", () => {});
+      sd.on("message", (buf) => {
+        try {
+          const t = buf.toString("utf8"), loc = (t.match(/^location:\s*(.+)$/im) || [])[1];
+          if (!loc || !/MediaRenderer/i.test(t)) return;
+          const u = loc.trim(); if (found.has("dl:" + u)) return;
+          add("dl:" + u, { id: "dl:" + u, kind: "dlna", name: "TV", model: "", address: u });
+          require("http").get(u, { timeout: 2000 }, (r) => {
+            let b = ""; r.on("data", (c) => { if (b.length < 60000) b += c; }); r.on("end", () => {
+              const n = (b.match(/<friendlyName>([^<]+)</) || [])[1], md = (b.match(/<modelName>([^<]+)</) || [])[1];
+              const o = found.get("dl:" + u); if (o && n) { o.name = n; o.model = md || ""; }
+            });
+          }).on("error", () => {});
+        } catch (x) {}
+      });
+      sd.bind(0, () => {
+        const msg = Buffer.from("M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: \"ssdp:discover\"\r\nMX: 2\r\nST: urn:schemas-upnp-org:device:MediaRenderer:1\r\n\r\n");
+        try { sd.send(msg, 1900, "239.255.255.250"); } catch (x) {}
+      });
+    } catch (x) {}
+    setTimeout(done, 3500);
+  });
+});
+// Send a video link to a TV (Chromecast / Google TV via castv2-client, DLNA via upnp-mediarenderer-client). Packages load only when used.
+let castSess = null;
+const castType = (u) => { const x = (String(u).split("?")[0].match(/\.([a-z0-9]+)$/i) || [])[1]; return ({ mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", mkv: "video/x-matroska", m3u8: "application/x-mpegURL", mov: "video/quicktime", mp3: "audio/mpeg", m4a: "audio/mp4" })[(x || "").toLowerCase()] || "video/mp4"; };
+const castStop = () => new Promise((res) => { const c = castSess; castSess = null; if (!c) return res(); try { c.stop(res); } catch (e) { res(); } setTimeout(res, 1500); });
+ipcMain.handle("cast-stop", async (e) => { if (fromHost(e)) await castStop(); return true; });
+const castPlayImpl = async (dev, url, title, live, ctOver) => {
+  if (!dev || typeof dev.address !== "string" || !/^https?:\/\//i.test(String(url))) return { ok: false, error: "That isn’t a video link." };
+  await castStop();
+  const ct = ctOver || castType(url);
+  try {
+    if (dev.kind === "chromecast") {
+      const { Client, DefaultMediaReceiver } = require("castv2-client");
+      return await new Promise((resolve) => {
+        const c = new Client(); let fin = false;
+        const end = (r) => { if (fin) return; fin = true; clearTimeout(to); if (!r.ok) { try { c.close(); } catch (x) {} } resolve(r); };
+        const to = setTimeout(() => end({ ok: false, error: "The TV didn’t answer in time." }), live ? 45000 : 15000);
+        c.on("error", (er) => end({ ok: false, error: String((er && er.message) || er) }));
+        const T0 = Date.now(), L = (m) => { try { fs.appendFileSync(DEBUG_LOG, new Date().toISOString() + " cast " + m + " +" + (Date.now() - T0) + "ms\n"); } catch (x) {} };
+        c.connect(dev.address, () => {
+          L("connected");
+          c.launch(DefaultMediaReceiver, (er, pl) => {
+            L("receiver launched");
+            if (er) return end({ ok: false, error: String(er.message || er) });
+            pl.load({ contentId: url, contentType: ct, streamType: live ? "LIVE" : "BUFFERED", metadata: { type: 0, metadataType: 0, title: String(title || "Nimbus") } }, { autoplay: true }, (er2) => {
+              L("load " + (er2 ? "failed" : "ok"));
+              if (er2) return end({ ok: false, error: String(er2.message || er2) });
+              castSess = { stop: (cb) => { try { pl.stop(() => { try { c.close(); } catch (x) {} cb(); }); } catch (x) { try { c.close(); } catch (y) {} cb(); } } };
+              end({ ok: true });
+            });
+          });
+        });
+      });
+    }
+    const MR = require("upnp-mediarenderer-client");
+    const cl = new MR(dev.address);
+    return await new Promise((resolve) => {
+      const to = setTimeout(() => resolve({ ok: false, error: "The TV didn’t answer." }), 15000);
+      cl.on("error", () => {});
+      cl.load(url, { autoplay: true, contentType: ct, metadata: { title: String(title || "Nimbus"), type: "video" } }, (er) => {
+        clearTimeout(to);
+        if (er) return resolve({ ok: false, error: String(er.message || er) });
+        castSess = { stop: (cb) => { try { cl.stop(() => cb()); } catch (x) { cb(); } } };
+        resolve({ ok: true });
+      });
+    });
+  } catch (er) {
+    return { ok: false, error: /Cannot find module/.test(String(er && er.message)) ? "Missing packages. Run: npm install castv2-client upnp-mediarenderer-client" : String((er && er.message) || er) };
+  }
+};
+ipcMain.handle("cast-play", async (e, dev, url, title) => (fromHost(e) ? castPlayImpl(dev, url, title, false) : { ok: false, error: "Not allowed." }));
+
+// Mirror the Nimbus window to a Chromecast: the app records its own window and Nimbus streams it over a small local web server.
+let castMirrorPending = false, castMirror = null;
+const castLocalIp = (target) => {
+  const ifs = osmod.networkInterfaces(), pre = String(target).split(".").slice(0, 3).join(".") + ".";
+  let any = null;
+  for (const k of Object.keys(ifs)) for (const a of ifs[k] || []) if (a.family === "IPv4" && !a.internal) { if (a.address.startsWith(pre)) return a.address; any = any || a.address; }
+  return any;
+};
+const castMirrorClose = () => { const m = castMirror; castMirror = null; if (!m) return; try { if (m.res) m.res.end(); } catch (x) {} try { m.server.close(); } catch (x) {} };
+ipcMain.handle("cast-mirror-prep", (e) => { if (!fromHost(e)) return false; castMirrorPending = true; setTimeout(() => { castMirrorPending = false; }, 15000); return true; });
+ipcMain.handle("cast-mirror-stop", async (e) => { if (!fromHost(e)) return false; castMirrorPending = false; await castStop(); castMirrorClose(); return true; });
+ipcMain.handle("cast-mirror-start", async (e, dev, mime) => {
+  if (!fromHost(e) || !dev || typeof dev.address !== "string") return { ok: false, error: "Not allowed." };
+  await castStop(); castMirrorClose();
+  const ip = castLocalIp(dev.address);
+  if (!ip) return { ok: false, error: "Couldn’t find this computer’s network address." };
+  const sender = e.sender, ct = mime === "video/mp4" ? "video/mp4" : "video/webm", ext = ct === "video/mp4" ? "mp4" : "webm";
+  const m = { res: null, server: null };
+  m.server = require("http").createServer((req, res) => {
+    if (!/^\/live\./.test(req.url || "")) { res.writeHead(404); return res.end(); }
+    try { fs.appendFileSync(DEBUG_LOG, new Date().toISOString() + " cast request " + req.method + " " + (req.headers.range || "") + "\n"); } catch (x) {}
+    const head = { "Content-Type": ct, "Cache-Control": "no-cache, no-store", "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Range", "Connection": "keep-alive" };
+    if (req.method === "OPTIONS") { res.writeHead(204, head); return res.end(); }
+    if (req.method === "HEAD") { res.writeHead(200, head); return res.end(); }
+    res.writeHead(200, head);
+    if (m.res) { try { m.res.end(); } catch (x) {} }
+    m.res = res;
+    res.on("close", () => { if (m.res === res) m.res = null; });
+    try { sender.send("cast-begin"); } catch (x) {}   // the app starts a fresh recording so this connection gets the video header
+  });
+  castMirror = m;
+  const port = await new Promise((resolve) => { m.server.on("error", () => resolve(0)); m.server.listen(0, "0.0.0.0", () => resolve(m.server.address().port)); });
+  if (!port) { castMirrorClose(); return { ok: false, error: "Couldn’t start the local stream." }; }
+  const r = await castPlayImpl(dev, "http://" + ip + ":" + port + "/live." + ext, "Nimbus", true, ct);
+  if (!r.ok) castMirrorClose();
+  return r;
+});
+ipcMain.on("cast-chunk", (e, buf) => {
+  if (!castMirror || !castMirror.res || !fromHost(e)) return;
+  try { const b = Buffer.from(buf); if (castMirror.res.writableLength < 12e6) castMirror.res.write(b); } catch (x) {}
+});
+
+// Screen recorder: asks what to record, then hands that source to the app window's getDisplayMedia().
+function hookCast(ses) {
+  try {
+    ses.setDisplayMediaRequestHandler(async (request, callback) => {
+      try {
+        let fromApp = false;
+        try { fromApp = !!win && !win.isDestroyed() && webContents.fromFrame(request.frame) === win.webContents; } catch (e) {}
+        if (!fromApp) return callback({}); // only Nimbus's own recorder, never a website
+        if (castMirrorPending) {
+          castMirrorPending = false;
+          const wid = win.getMediaSourceId(), ws = await desktopCapturer.getSources({ types: ["window"], thumbnailSize: { width: 0, height: 0 } });
+          const wsrc = ws.find((x) => x.id === wid);
+          return callback(wsrc ? { video: wsrc } : {});
+        }
+        const r = await dialog.showMessageBox(win, { type: "question", buttons: ["Nimbus window", "Whole screen", "Cancel"], defaultId: 0, cancelId: 2, title: "Record screen", message: "What do you want to record?", detail: "The recording is saved to your Downloads folder when you stop.", checkboxLabel: "Include computer sound", checkboxChecked: false });
+        if (r.response === 2) return callback({});
+        const srcs = await desktopCapturer.getSources({ types: [r.response === 0 ? "window" : "screen"], thumbnailSize: { width: 0, height: 0 } });
+        let src = null;
+        if (r.response === 0) { const id = win.getMediaSourceId(); src = srcs.find((x) => x.id === id) || null; }
+        else { const d = screen.getDisplayNearestPoint(win.getBounds()); src = srcs.find((x) => String(x.display_id) === String(d.id)) || srcs[0] || null; }
+        if (!src) return callback({});
+        const out = { video: src };
+        if (r.checkboxChecked && process.platform === "win32") out.audio = "loopback";
+        callback(out);
+      } catch (e) { try { callback({}); } catch (x) {} }
+    });
+  } catch (e) {}
 }
 function applyCfg() {
   nativeTheme.themeSource = cfg.theme === "dark" ? "dark" : cfg.theme === "system" ? "system" : "light";
@@ -1569,10 +1745,24 @@ const { nativeImage } = require("electron");
 const ICON_FILE = path.join(__dirname, process.platform === "win32" ? "icon.ico" : "icon.png");
 const APP_ICON = nativeImage.createFromPath(ICON_FILE);
 if (APP_ICON.isEmpty()) console.log("[icon] could not load", ICON_FILE, "- exists:", fs.existsSync(ICON_FILE));
-if (process.platform === "win32") app.setAppUserModelId("com.nimbus.browser"); // own taskbar identity + icon
+// own taskbar identity + icon, one per profile so each profile gets its own taskbar button that can be pinned
+const AUMID = "com.nimbus.browser" + (PROFILE ? "." + PROFILE.replace(/[^A-Za-z0-9]/g, "") : "");
+if (process.platform === "win32") app.setAppUserModelId(AUMID);
 const APP_START = Date.now();
 let win; // the window that was focused last
 const wins = new Set();
+ipcMain.on("set-overlay", (e, color, symbol, h) => {
+  try {
+    if (!fromHost(e)) return;
+    const w = BrowserWindow.fromWebContents(e.sender);
+    if (!w || w.isDestroyed() || typeof w.setTitleBarOverlay !== "function") return;
+    const ok = (c) => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
+    if (!ok(color) || !ok(symbol)) return;
+    let z = 1; try { z = e.sender.getZoomFactor() || 1; } catch (x) {}
+    const height = Math.max(24, Math.min(80, Math.round((Number(h) || 32) * z)));
+    w.setTitleBarOverlay({ color, symbolColor: symbol, height });
+  } catch (x) {}
+});
 function createWindow(o = {}) {
   const opt = {
     width: 1280,
@@ -1580,6 +1770,8 @@ function createWindow(o = {}) {
     autoHideMenuBar: true,
     show: !o.first,
     icon: APP_ICON,
+    titleBarStyle: "hidden", // Nimbus draws its own header bar; Windows adds the minimise / maximise / close buttons on top of it
+    titleBarOverlay: { color: "#f3f3f3", symbolColor: "#1f1f1f", height: 32 },
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       webviewTag: true, // lets index.html use <webview> to show real sites
@@ -1598,6 +1790,14 @@ function createWindow(o = {}) {
   w.removeMenu(); // no File / Edit / View / Help bar
   w.on("page-title-updated", (ev) => ev.preventDefault());
   w.setTitle("Nimbus" + (PROFILE ? " — " + PROFILE : ""));
+  if (process.platform === "win32") { // lets "Pin to taskbar" remember WHICH profile to open next time
+    try {
+      const rel = '"' + process.execPath + '" ' + (app.isPackaged ? "" : '"' + app.getAppPath() + '" ') + (PROFILE ? '--profile="' + PROFILE + '"' : "");
+      const det = { appId: AUMID, relaunchCommand: rel.trim(), relaunchDisplayName: "Nimbus" + (PROFILE ? " - " + PROFILE : "") };
+      if (!/\.asar/i.test(ICON_FILE) && fs.existsSync(ICON_FILE)) det.appIconPath = ICON_FILE;
+      w.setAppDetails(det);
+    } catch (e) {}
+  }
   const query = {};
   if (o.second) { query.w = "1"; if (o.url) query.u = o.url; }
   w.loadFile("app.html", { query });
@@ -1760,10 +1960,6 @@ app.on("web-contents-created", (_e, contents) => {
     });
   }
   if (type === "webview") {
-    // Google / school sign-in pages now load inside the tab like any other page (no fake popup).
-    // The old popup code stopped the navigation from inside Electron's redirect callback and crashed the app,
-    // and its popup window showed up blank. Sites that open a real sign-in popup (window.open) still work, see
-    // setWindowOpenHandler below.
     // blank-page rescue: if a page finishes loading with nothing visible, stop filtering that site and reload once
     // debug log: what failed on Google pages -> nimbus-debug.log in the app's data folder
     {
@@ -1813,12 +2009,9 @@ app.on("web-contents-created", (_e, contents) => {
       }
     });
     contents.setWindowOpenHandler(({ url }) => {
-      // Google sign-in / "Sign in with Google" must be a real popup so the site can receive the result
-      if (isGoogleAuth(url) || url === "about:blank") {
-        return { action: "allow", overrideBrowserWindowOptions: { width: 520, height: 720, autoHideMenuBar: true, title: "Sign in" } };
-      }
+      // Google sign-in links open as a normal new tab in Nimbus instead of a popup window
       const h = hostOf(contents);
-      if (h) h.send("open-url", url);
+      if (h) h.send("open-url", url === "about:blank" ? "about:blank" : url);
       return { action: "deny" };
     });
   }
@@ -1961,7 +2154,7 @@ app.whenReady().then(async () => {
   await step("Unlocking saved data…", 35, () => { loadPasswords(); scheduleSync(); });
   await step("Loading settings…", 50, () => loadProxy());
   await step("Starting the ad blocker…", 65, () => { adInit(); ensureNova(session.defaultSession); });
-  await step("Preparing downloads…", 78, () => { hookDownloads(session.defaultSession); installFilters(session.defaultSession); loadDownloads(); });
+  await step("Preparing downloads…", 78, () => { hookCast(session.defaultSession); hookDownloads(session.defaultSession); installFilters(session.defaultSession); loadDownloads(); });
   await step("Connecting…", 88, () => applyProxy(session.defaultSession), 8000);
   try { Menu.setApplicationMenu(null); } catch (e) {}
   appLocked = loginRequired();   // the login screen is part of the main window (index.html)
@@ -1978,3 +2171,95 @@ app.whenReady().then(async () => {
   }
 });
 app.on("window-all-closed", () => app.quit());
+// ---- Automatic updates (checks GitHub Releases for higamer769/nimbus) ----
+const UPDATE_REPO = "higamer769/nimbus";
+const UPDATE_API = "https://api.github.com/repos/" + UPDATE_REPO + "/releases/latest";
+let pendingUpdatePath = null, pendingUpdateVersion = null, updateChecking = false;
+function cmpVer(a, b) {
+  const pa = String(a).replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+  const pb = String(b).replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) { const x = pa[i] || 0, y = pb[i] || 0; if (x !== y) return x - y; }
+  return 0;
+}
+function ghGet(url) {
+  return new Promise((resolve, reject) => {
+    const req = net.request({ method: "GET", url });
+    req.setHeader("User-Agent", "Nimbus-Updater");
+    req.setHeader("Accept", "application/vnd.github+json");
+    let body = "";
+    req.on("response", (res) => {
+      if (res.statusCode < 200 || res.statusCode >= 300) { reject(new Error("HTTP " + res.statusCode)); return; }
+      res.on("data", (c) => (body += c));
+      res.on("end", () => resolve(body));
+      res.on("error", reject);
+    });
+    req.on("error", reject);
+    req.end();
+  });
+}
+function downloadToFile(url, dest) {
+  return new Promise((resolve, reject) => {
+    const req = net.request({ method: "GET", url });
+    req.setHeader("User-Agent", "Nimbus-Updater");
+    req.on("response", (res) => {
+      if (res.statusCode < 200 || res.statusCode >= 300) { reject(new Error("HTTP " + res.statusCode)); return; }
+      const out = fs.createWriteStream(dest);
+      res.on("data", (c) => out.write(c));
+      res.on("end", () => out.end(() => resolve()));
+      res.on("error", reject);
+    });
+    req.on("error", reject);
+    req.end();
+  });
+}
+async function checkForUpdate() {
+  if (!app.isPackaged || updateChecking || pendingUpdatePath) return;
+  updateChecking = true;
+  try {
+    const body = await ghGet(UPDATE_API);
+    const rel = JSON.parse(body);
+    const remote = String((rel && rel.tag_name) || "").replace(/^v/i, "");
+    const current = app.getVersion();
+    if (!remote || cmpVer(remote, current) <= 0) return;
+    const asset = (rel.assets || []).find((a) => /nimbus\.exe$/i.test(a.name));
+    if (!asset) return;
+    const dest = path.join(app.getPath("temp"), "Nimbus-update-" + remote + ".exe");
+    await downloadToFile(asset.browser_download_url, dest);
+    const st = fs.statSync(dest);
+    if (!st.size || st.size < 1024 * 1024) { try { fs.unlinkSync(dest); } catch (e) {} return; }
+    pendingUpdatePath = dest; pendingUpdateVersion = remote;
+    try { if (win && !win.isDestroyed()) win.webContents.send("update-ready", remote); } catch (e) {}
+  } catch (e) {
+    console.log("[update] check failed:", e && e.message);
+  } finally {
+    updateChecking = false;
+  }
+}
+let updateApplyScheduled = false;
+function scheduleUpdateSwap(relaunch) {
+  if (!pendingUpdatePath || updateApplyScheduled) return;
+  updateApplyScheduled = true;
+  try {
+    const exe = process.execPath;
+    const upd = pendingUpdatePath;
+    const bat = path.join(app.getPath("temp"), "nimbus-apply-update.bat");
+    const script = [
+      "@echo off",
+      "setlocal",
+      "set TARGET=" + exe,
+      "set SOURCE=" + upd,
+      ":wait",
+      "ping -n 2 127.0.0.1 >nul",
+      '(copy /y "%SOURCE%" "%TARGET%" >nul 2>&1) || goto wait',
+      'del "%SOURCE%" >nul 2>&1',
+      (relaunch ? 'start "" "%TARGET%"' : "rem no relaunch"),
+      "exit"
+    ].join("\r\n");
+    fs.writeFileSync(bat, script, "utf8");
+    spawn("cmd.exe", ["/c", bat], { detached: true, stdio: "ignore" }).unref();
+  } catch (e) { console.log("[update] apply failed:", e && e.message); }
+}
+app.whenReady().then(() => { setTimeout(checkForUpdate, 20000); setInterval(checkForUpdate, 4 * 60 * 60 * 1000); });
+ipcMain.handle("update-restart-now", () => { if (pendingUpdatePath) { scheduleUpdateSwap(true); app.quit(); } });
+app.on("before-quit", () => { if (pendingUpdatePath) scheduleUpdateSwap(false); });
+
